@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lock } from "lucide-react";
 import type { ReactNode } from "react";
+import { DescargarPdf } from "@/components/descargar-pdf";
 import { Pendiente } from "@/components/pendiente";
 import { proyectos, seccionesCaso, type SeccionId } from "@/content/portfolio";
+import { PERIODO_PENDIENTE } from "@/lib/caso-pdf";
 
 export const Route = createFileRoute("/proyectos/$slug")({
   loader: ({ params }) => {
@@ -127,7 +129,7 @@ function CasoDeEstudio() {
               <dd className="mt-1.5 text-sm leading-relaxed">
                 {p.periodo ?? (
                   <span data-pendiente className="text-accent">
-                    Por completar: fechas o duración del proyecto
+                    {PERIODO_PENDIENTE}
                   </span>
                 )}
               </dd>
@@ -145,6 +147,9 @@ function CasoDeEstudio() {
               </dd>
             </div>
           </dl>
+          <div className="mt-6">
+            <DescargarPdf slug={p.slug} etiqueta="Descargar este caso en PDF" />
+          </div>
         </div>
       </header>
 

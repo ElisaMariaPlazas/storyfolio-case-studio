@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
+import { DescargarPdf } from "@/components/descargar-pdf";
 import {
   certificaciones,
   contacto,
@@ -243,6 +244,9 @@ function Index() {
             </li>
           ))}
         </ul>
+        <div className="mt-8">
+          <DescargarPdf etiqueta="Descargar todos los casos en PDF" />
+        </div>
       </Seccion>
 
       {/* Formación */}
