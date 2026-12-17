@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { DescargarPdf } from "@/components/descargar-pdf";
+import { Pendiente } from "@/components/pendiente";
 import {
   certificaciones,
   contacto,
@@ -332,6 +333,30 @@ function Index() {
                 </a>
               </li>
             ))}
+            <li>
+              {contacto.repositorio ? (
+                <a
+                  href={contacto.repositorio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 transition-colors hover:border-primary"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-medium text-foreground">
+                      Repositorio de este portafolio
+                    </span>
+                    <span className="block truncate font-mono text-xs text-muted-foreground">
+                      {contacto.repositorio.replace(/^https?:\/\/(www\.)?github\.com\//, "")}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="size-5 shrink-0 text-primary" aria-hidden />
+                </a>
+              ) : (
+                <Pendiente>
+                  Dirección del repositorio de GitHub con el código de este portafolio.
+                </Pendiente>
+              )}
+            </li>
           </ul>
         </div>
       </Seccion>

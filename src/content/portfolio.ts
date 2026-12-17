@@ -46,6 +46,8 @@ export const contacto = {
   correo: "eplazasfigueroa@yahoo.es",
   linkedin: "https://www.linkedin.com/in/elisa-maria-plazas-figueroa/",
   github: "https://github.com/ElisaMariaPlazas",
+  /** Repositorio de GitHub con el código de este portafolio. null = aún no proporcionado. */
+  repositorio: null as string | null,
   ubicacion: "Sabaneta / Medellín, Colombia",
 };
 
