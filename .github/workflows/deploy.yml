@@ -27,13 +27,28 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build
-        run: npx vite build --base=/storyfolio-case-studio/
+        run: |
+          npm run build -- --base=/storyfolio-case-studio/
+          ls -la
+      - name: Detect output folder
+        id: detect
+        run: |
+          if [ -d "dist" ]; then
+            echo "folder=dist" >> $GITHUB_OUTPUT
+          elif [ -d "build" ]; then
+            echo "folder=build" >> $GITHUB_OUTPUT
+          elif [ -d "out" ]; then
+            echo "folder=out" >> $GITHUB_OUTPUT
+          else
+            echo "No se encontró carpeta de salida"
+            exit 1
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: ${{ steps.detect.outputs.folder }}
 
   deploy:
     environment:
