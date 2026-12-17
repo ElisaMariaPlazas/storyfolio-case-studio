@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All portfolio copy and data live in `src/content/portfolio.ts`; routes and components only render it. Why: the owner's real information is edited in one place and never duplicated.
+- Data the owner has not provided is modelled as `null` or a `pendientes` entry and rendered with `<Pendiente>`, never filled in. Why: the owner forbids invented content.
